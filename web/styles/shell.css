@@ -1,0 +1,151 @@
+/* Page shell: reset, top bar, chips, segmented controls, cards, sections, phone layout. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--fs-m)/1.45 var(--font);
+  overflow-x: hidden;
+}
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.is-hidden { display: none !important; }
+
+/* ---------------------------------------------------------------- top bar */
+/* The header (title row, view mode, time range) sticks to the top of the viewport; the chip rows below it scroll
+   with the page. z-index: above the edit layer (5) and tile tips, below the floating panels (30), the toast (40)
+   and modal dialogs (top layer). */
+.topbar, .topbar-chips {
+  padding-inline: max(var(--pad), calc((100% - 1760px) / 2 + var(--pad)));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  padding-block: 8px;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+}
+.topbar-chips { padding-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.topbar-row { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+.topbar-main { min-height: 44px; flex-wrap: wrap; row-gap: 8px; }
+.topbar-spacer { flex: 1; }
+.brand { display: flex; align-items: center; gap: 8px; font-size: var(--fs-xl); font-weight: 650; letter-spacing: -0.01em; margin-right: 8px; }
+.brand-mark { width: 18px; height: 18px; border-radius: var(--radius-xs); background: var(--primary); position: relative; }
+.brand-mark::after { content: ""; position: absolute; left: 3px; right: 3px; bottom: 5px; height: 2px; border-radius: 1px; background: var(--on-color); }
+.row-label { flex: none; width: 32px; font-size: var(--fs-s); color: var(--text-3); }
+.slot { display: flex; align-items: center; gap: 8px; }
+.slot:empty { display: none; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0;
+  border-radius: var(--radius-s); border: 1px solid var(--border); background: var(--card); color: var(--text-2);
+  transition: background var(--dur) var(--ease);
+}
+.icon-btn:hover { background: var(--hover); }
+.conn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  font-size: var(--fs-s); color: var(--warn); background: var(--warn-bg);
+}
+
+.chip-scroll { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; flex: 1; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; height: 32px; max-width: 240px; padding: 0 12px;
+  border-radius: var(--radius-s); border: 1px solid var(--border); background: var(--card); color: var(--text-2);
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  white-space: nowrap; flex: none;
+}
+.chip:hover { background: var(--hover); }
+.chip[aria-pressed="true"] { background: var(--accent-bg); color: var(--accent-text); border-color: transparent; font-weight: 600; }
+.chip-name, .chip-text { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.chip-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.chip.is-away .chip-dot { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+.chip-status { font-size: var(--fs-xs); font-weight: 500; color: var(--text-3); }
+.chip[aria-pressed="true"] .chip-status { color: inherit; opacity: 0.8; }
+.chip-status:empty { display: none; }
+
+.topbar-controls { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.seg { display: inline-flex; padding: 2px; border-radius: var(--radius); background: var(--track); gap: 2px; }
+.seg-btn {
+  height: 28px; padding: 0 12px; border: 0; border-radius: var(--radius-s); background: transparent; color: var(--text-2);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease); white-space: nowrap;
+}
+.seg-btn:hover:not(:disabled) { background: var(--hover); }
+.seg-btn[aria-checked="true"] { background: var(--card); color: var(--text); font-weight: 600; box-shadow: var(--shadow), 0 0 0 1px var(--border-subtle); }
+.seg-btn:disabled, .seg-btn.is-dim { opacity: 0.38; cursor: not-allowed; text-decoration: line-through; text-decoration-thickness: 1px; }
+
+/* ---------------------------------------------------------------- screen */
+.screen { padding: 8px var(--pad) 48px; max-width: 1760px; margin: 0 auto; }
+.screen-message { padding: 64px 0; text-align: center; color: var(--text-2); font-size: var(--fs-l); }
+
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 16px 16px 4px; margin-bottom: 16px;
+}
+.card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 0 4px 12px; min-width: 0; }
+.card-head-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.card-head-sub { display: flex; align-items: baseline; gap: 16px; min-width: 0; font-size: var(--fs-s); color: var(--text-2); }
+.dev-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--text-3)); align-self: center; }
+.card.is-offline .dev-dot { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+.card-name { font-size: var(--fs-xl); font-weight: 650; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.card-status { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-s); color: var(--text-2); white-space: nowrap; flex: none; }
+.card-status.is-bad { color: var(--warn); }
+.card-uptime { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.card-uptime[hidden] { display: none; }
+.card-uptime.is-failed .up-value { opacity: 0.5; }
+.up-flag { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-xs); }
+.up-flag:empty { display: none; }
+.card-uptime.is-failed .up-flag { color: var(--warn); font-weight: 600; }
+.card-spec {
+  border: 0; background: transparent; padding: 2px 0; color: var(--text-2); font-size: var(--fs-s); text-align: right; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46ch; border-radius: var(--radius-xs);
+}
+.card-spec:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.card-spec.is-unknown { color: var(--text-3); }
+.card.is-offline .grid { opacity: 0.6; }
+
+/* hand-made by-device layout: one button per device opens its spec card (no card headers there) */
+.spec-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 4px 12px; }
+
+.section { margin-bottom: 16px; }
+.section-title { font-size: var(--fs-xl); font-weight: 650; letter-spacing: -0.01em; padding: 8px 4px 12px; }
+
+/* The 12-column grid. Tile position comes from the layout data as CSS variables. */
+.grid {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: var(--row-h); gap: var(--gap);
+  padding-bottom: 12px;
+}
+.card .grid { padding-bottom: 12px; }
+.section .grid { padding-bottom: 0; }
+.tile {
+  grid-column: var(--x) / span var(--w); grid-row: var(--row) / span var(--h);
+}
+
+/* ---------------------------------------------------------------- phone */
+@media (max-width: 640px) {
+  .topbar { padding-block: 10px 8px; }
+  .topbar-chips { padding-top: 8px; }
+  .topbar-main { gap: 6px; row-gap: 8px; }
+  .brand { font-size: var(--fs-l); margin-right: 2px; }
+  .row-label { display: none; }
+  .chip-scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); -webkit-overflow-scrolling: touch; }
+  .chip-scroll::-webkit-scrollbar { display: none; }
+  .chip, .icon-btn { min-height: 44px; height: 44px; min-width: 44px; justify-content: center; }
+  .icon-btn { width: 44px; }
+  .topbar-controls { order: 2; flex: 1 0 100%; flex-direction: column; align-items: stretch; gap: 8px; }
+  .seg { display: flex; }
+  .seg-btn { flex: 1 1 0; min-height: 44px; padding: 0 6px; }
+  .card { padding: 12px 10px 2px; }
+  .card-head { flex-direction: column; align-items: stretch; gap: 4px; }
+  .card-head-sub { justify-content: space-between; }
+  /* the button keeps its text size; the padding gives it a 44px hit area */
+  /* a long spec wraps here: this box is a flex box, where an overflowing right-aligned line would lose its first letters */
+  .card-spec { text-align: right; max-width: 60%; min-height: 44px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: flex-end; white-space: normal; overflow-wrap: anywhere; overflow: visible; line-height: 1.35; }
+  .grid { display: flex; flex-direction: column; gap: 10px; }
+  .tile { height: calc(var(--h) * var(--row-h) + (var(--h) - 1) * var(--gap)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

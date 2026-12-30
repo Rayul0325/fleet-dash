@@ -1,0 +1,17 @@
+#!/bin/sh
+# Runs ON the Mac Studio: install | start | stop | restart | status | remove of the login service (LaunchAgent).
+# POSIX sh entry: finds node itself (see lib/find-node.sh), then hands over to lib/service-cli.js.
+self=$0
+while [ -h "$self" ]; do
+  link=$(readlink "$self")
+  case $link in
+    /*) self=$link ;;
+    *) self=$(dirname "$self")/$link ;;
+  esac
+done
+here=$(cd "$(dirname "$self")" && pwd -P) || exit 1
+. "$here/lib/find-node.sh"
+fd_find_node || exit 127
+FLEET_DASH_NODE_PATH=$FD_NODE
+export FLEET_DASH_NODE_PATH
+exec "$FD_NODE" --disable-warning=ExperimentalWarning "$here/lib/service-cli.js" "$@"

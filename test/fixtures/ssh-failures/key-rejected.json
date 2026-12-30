@@ -1,0 +1,13 @@
+{
+  "scenario": "the server refuses the key (a private minimal ssh config, IdentitiesOnly=yes IdentityFile=/dev/null IdentityAgent=none PreferredAuthentications=publickey)",
+  "capturedWith": "/usr/bin/ssh (OpenSSH_10.6p1, macOS 27.3), LC_ALL=C, connection code options + those four -o options; the \"Load key\" line comes from IdentityFile=/dev/null",
+  "capturedOn": "2026-12-05",
+  "sanitized": "addresses -> 192.0.2.1, user names -> someone, home folders -> /Users/someone; device aliases kept",
+  "exitStatus": 255,
+  "stdout": "",
+  "stderr": "Load key \"/dev/null\": invalid format\r\nsomeone@192.0.2.1: Permission denied (publickey,password,keyboard-interactive).\r\n",
+  "expect": {
+    "status": "auth_failed",
+    "reason": "key_rejected"
+  }
+}

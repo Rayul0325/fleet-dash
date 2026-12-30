@@ -1,0 +1,15 @@
+{
+  "name": "fleet-dash",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Personal dashboard for the hardware state of several Macs and Windows PCs, collected over SSH.",
+  "engines": { "node": ">=22.13" },
+  "bin": { "fleet-dash": "bin/fleet-dash" },
+  "scripts": {
+    "test": "node --test 'hub/**/*.test.js' 'collectors/**/*.test.js' 'helper/**/*.test.js' 'bin/**/*.test.js' 'web/**/*.test.js' 'scripts/**/*.test.js'",
+    "dev": "node hub/main.js --dev",
+    "start": "node hub/main.js",
+    "check:live": "node scripts/check-live.js"
+  }
+}

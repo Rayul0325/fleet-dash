@@ -1,0 +1,86 @@
+/* Design tokens. Light is the base; dark overrides under [data-theme="dark"].
+   Palette: a calm, light-surface card style. Warning colours are reserved for
+   warnings and failed states; device colours come from the device record (--c on elements). */
+:root {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --inset: #f8f9fb;
+  --text: #171a1f;
+  --text-2: #5c6370;
+  --text-3: #6a7080;
+  --axis: #6a7080;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-subtle: rgba(0, 0, 0, 0.04);
+  --border-strong: rgba(0, 0, 0, 0.18);
+  --hover: rgba(0, 0, 0, 0.04);
+  --grid: rgba(0, 0, 0, 0.045);
+  --track: rgba(0, 0, 0, 0.06);
+  --primary: #3b82f6;
+  --accent-bg: #eff6ff;
+  --accent-text: #2563eb;
+  --warn: #b45309;
+  --warn-bg: #fff7ed;
+  /* text and marks drawn on a filled colour; the scrim behind dialogs; the hatch of a failed read */
+  --on-primary: #ffffff;
+  --on-warn: #ffffff;
+  --on-color: #ffffff;
+  --scrim: rgba(15, 17, 23, 0.45);
+  --stripe: rgba(255, 255, 255, 0.7);
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-pop: 0 8px 24px rgba(16, 24, 40, 0.12);
+
+  --radius: 12px;
+  --radius-s: 8px;
+  --radius-xs: 4px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 160ms;
+  --row-h: 72px;
+  --gap: 12px;
+  --pad: 24px;
+
+  /* type scale: the five sizes the screen uses */
+  --fs-xs: 11px;
+  --fs-s: 12px;
+  --fs-m: 13px;
+  --fs-l: 14px;
+  --fs-xl: 15px;
+  --fs-num: 32px;
+
+  --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", "Malgun Gothic", "Segoe UI", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1117;
+  --card: #181b22;
+  --inset: #1d2129;
+  --text: #eaecef;
+  --text-2: #8b919c;
+  --text-3: #838a96;
+  --axis: #838a96;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --hover: rgba(255, 255, 255, 0.05);
+  --grid: rgba(255, 255, 255, 0.035);
+  --track: rgba(255, 255, 255, 0.08);
+  --primary: #60a5fa;
+  --accent-bg: rgba(96, 165, 250, 0.14);
+  --accent-text: #93c5fd;
+  --warn: #f59e0b;
+  --warn-bg: rgba(245, 158, 11, 0.1);
+  --on-primary: #0f1117;
+  --on-warn: #1c1304;
+  --stripe: rgba(0, 0, 0, 0.55);
+  --shadow: none;
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --pad: 14px;
+    --row-h: 64px;
+    --fs-num: 30px;
+  }
+}

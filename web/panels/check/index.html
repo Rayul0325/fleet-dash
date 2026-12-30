@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Check page of web/panels: the skeleton index.html plus panels.css and a script that installs the panels. -->
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>fleet-dash · 패널 확인 페이지</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/vendor/uplot/uPlot.min.css">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/shell.css">
+  <link rel="stylesheet" href="/styles/tiles.css">
+  <link rel="stylesheet" href="/panels/panels.css">
+  <noscript><p>이 화면은 자바스크립트가 켜져 있어야 보입니다.</p></noscript>
+</head>
+<body>
+  <header id="topbar" class="topbar">
+    <div class="topbar-row topbar-main">
+      <h1 class="brand"><span class="brand-mark" aria-hidden="true"></span>fleet-dash</h1>
+      <!-- Extension slots (web/README.md): later modules replace the placeholder inside. -->
+      <div class="slot slot-views" data-slot="views"></div>
+      <div class="topbar-spacer"></div>
+      <div id="conn-indicator" class="conn" role="status" hidden></div>
+      <div class="slot slot-edit" data-slot="edit"></div>
+      <div class="slot slot-bell" data-slot="bell"></div>
+      <div class="slot slot-settings" data-slot="settings"></div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="어두운 화면으로 바꾸기"></button>
+    </div>
+    <div class="topbar-row">
+      <span class="row-label" id="label-devices">기기</span>
+      <div class="chip-scroll" id="device-chips" role="group" aria-labelledby="label-devices"></div>
+    </div>
+    <div class="topbar-row">
+      <span class="row-label" id="label-metrics">항목</span>
+      <div class="chip-scroll" id="metric-chips" role="group" aria-labelledby="label-metrics"></div>
+    </div>
+    <div class="topbar-row topbar-controls">
+      <div class="seg" id="mode-seg" role="radiogroup" aria-label="보기 방식"></div>
+      <div class="seg" id="range-seg" role="radiogroup" aria-label="기간"></div>
+    </div>
+  </header>
+  <main id="screen" class="screen" aria-live="off"></main>
+  <script type="module" src="/app/main.js"></script>
+  <script type="module" src="/panels/check/boot.js"></script>
+</body>
+</html>

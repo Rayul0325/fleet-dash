@@ -1,0 +1,4 @@
++-o AGXAcceleratorG17X  <class AGXAcceleratorG17X, id 0x1000007a5, registered, matched, active, busy 0 (5117 ms), retain 103>
+  |   "PerformanceStatistics" = {"In use system memory (driver)"=0,"Alloc system memory"=5068685312,"Tiler Utilization %"=22,"recoveryCount"=0,"lastRecoveryTime"=0,"Renderer Utilization %"=27,"TiledSceneBytes"=1703936,"Device Utilization %"=27,"SplitSceneCount"=0,"Allocated PB Size"=184549376,"In use system memory"=1259814912}
+  |   "model" = "Apple M5 Max"
+  |   "gpu-core-count" = 32

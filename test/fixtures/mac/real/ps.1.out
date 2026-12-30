@@ -1,0 +1,21 @@
+  PID      TIME    RSS COMM
+    1  67:47.29  28064 launchd
+  284   0:00.48   3472 PowerUIAgent
+  342  52:07.88  54432 logd
+  344   0:04.78   4912 smd
+  371 1249:02.46 111072 mds
+  412  39:50.34   5616 corebrightnessd
+  416 893:57.97 323808 WindowServer
+  509  96:20.13  22704 syspolicyd
+  606 196:28.87 274736 mds_stores
+22945 121:59.75  27712 fileproviderd
+27848  14:30.23  21088 PerfPowerServices
+35765  37:32.96 113168 ego Helper (Aperitif)
+36355   2:55.65 562240 Microsoft Teams WebView Helper (Aperitif Renderer)
+39180   3:49.91 505760 Codex (Aperitif Renderer)
+52323   1:19.42 514928 ego Helper (Aperitif Renderer)
+94202   4:14.84 503856 Discord Helper (Renderer)
+48588   4:58.08 850256 claude
+20612  69:08.63 577520 claude
+20870  80:55.71 542304 claude
+21097  90:56.13 732768 claude

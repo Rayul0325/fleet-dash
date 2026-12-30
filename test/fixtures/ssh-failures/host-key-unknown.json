@@ -1,0 +1,13 @@
+{
+  "scenario": "the host key is not known (UserKnownHostsFile=/dev/null GlobalKnownHostsFile=/dev/null with StrictHostKeyChecking=yes)",
+  "capturedWith": "/usr/bin/ssh (OpenSSH_10.6p1, macOS 27.3), LC_ALL=C, connection code options + UserKnownHostsFile=/dev/null GlobalKnownHostsFile=/dev/null",
+  "capturedOn": "2026-12-05",
+  "sanitized": "addresses -> 192.0.2.1, user names -> someone, home folders -> /Users/someone; device aliases kept",
+  "exitStatus": 255,
+  "stdout": "",
+  "stderr": "No ED25519 host key is known for 192.0.2.1 and you have requested strict checking.\r\nHost key verification failed.\r\n",
+  "expect": {
+    "status": "auth_failed",
+    "reason": "host_key_unknown"
+  }
+}

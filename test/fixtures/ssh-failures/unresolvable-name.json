@@ -1,0 +1,13 @@
+{
+  "scenario": "a made-up name under .invalid that cannot be resolved",
+  "capturedWith": "/usr/bin/ssh (OpenSSH_10.6p1, macOS 27.3), LC_ALL=C, connection code options",
+  "capturedOn": "2026-12-05",
+  "sanitized": "addresses -> 192.0.2.1, user names -> someone, home folders -> /Users/someone; device aliases kept",
+  "exitStatus": 255,
+  "stdout": "",
+  "stderr": "ssh: Could not resolve hostname fleet-dash-no-such-device.invalid: nodename nor servname provided, or not known\r\n",
+  "expect": {
+    "status": "unreachable",
+    "reason": null
+  }
+}

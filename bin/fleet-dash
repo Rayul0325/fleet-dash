@@ -1,0 +1,20 @@
+#!/usr/bin/env node
+// Thin wrapper: all logic lives in cli.js so tests can call it directly.
+import { realpathSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { run } from './cli.js';
+
+// Resolve symbolic links (npm link) so `scripts/` is found relative to the real file.
+const binDir = dirname(realpathSync(fileURLToPath(import.meta.url)));
+
+const status = await run(process.argv.slice(2), {
+  fetch: globalThis.fetch,
+  stdout: process.stdout,
+  stderr: process.stderr,
+  env: process.env,
+  spawn,
+  repoRoot: join(binDir, '..'),
+});
+process.exitCode = status;

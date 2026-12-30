@@ -1,0 +1,110 @@
+/* Saved views: the top-bar list, its pop-up, the two dialogs and the quiet notice.
+   Uses the design tokens of /styles/tokens.css only (no second palette). Warning colours are not used here:
+   an unsaved change is information, not a failure. */
+
+.fv-menu { position: relative; display: inline-flex; }
+
+.fv-trigger {
+  display: inline-flex; align-items: center; gap: 8px; height: 32px; max-width: 280px; padding: 0 10px 0 12px;
+  border-radius: var(--radius-s); border: 1px solid var(--border); background: var(--card); color: var(--text);
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.fv-trigger:hover { background: var(--hover); }
+.fv-trigger[aria-expanded="true"] { background: var(--accent-bg); color: var(--accent-text); border-color: transparent; }
+.fv-trigger.is-disabled { opacity: 0.5; cursor: not-allowed; }
+.fv-kicker { flex: none; font-size: var(--fs-xs); color: var(--text-3); }
+.fv-trigger-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; font-weight: 500; }
+.fv-trigger.is-open-view .fv-trigger-name { font-weight: 600; }
+.fv-badge {
+  flex: none; font-size: var(--fs-xs); line-height: 1; padding: 3px 6px; border-radius: 999px; color: var(--text-2);
+  border: 1px dashed var(--border-strong); white-space: nowrap;
+}
+.fv-trigger .icon { color: var(--text-3); }
+
+/* ---------------------------------------------------------------- pop-up */
+.fv-pop {
+  position: fixed; left: var(--fv-left, 8px); top: var(--fv-top, 48px); z-index: 30; width: var(--fv-width, 360px);
+  max-height: calc(100vh - var(--fv-top, 48px) - 16px); overflow-y: auto;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-pop); padding: 12px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.fv-pop[hidden] { display: none; }
+.fv-note { display: none; font-size: var(--fs-s); color: var(--text-2); background: var(--inset); border-radius: var(--radius-s); padding: 8px 10px; }
+.fv-note.is-on { display: block; }
+.fv-note.is-error { color: var(--warn); background: var(--warn-bg); }
+.fv-code { font-size: var(--fs-xs); color: var(--text-3); }
+.fv-note.is-error .fv-code { color: inherit; opacity: 0.8; }
+.fv-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.fv-list { display: flex; flex-direction: column; gap: 2px; }
+.fv-empty { font-size: var(--fs-s); color: var(--text-3); padding: 4px 2px; }
+.fv-row { display: flex; align-items: center; gap: 4px; border-radius: var(--radius-s); }
+.fv-row.is-current { background: var(--accent-bg); }
+.fv-open {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 8px;
+  border: 0; border-radius: var(--radius-s); background: transparent; text-align: left; color: var(--text);
+}
+.fv-open:hover { background: var(--hover); }
+.fv-open-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.fv-row.is-current .fv-open-name { font-weight: 600; color: var(--accent-text); }
+.fv-open-meta { font-size: var(--fs-xs); color: var(--text-3); }
+.fv-row-actions { flex: none; display: flex; gap: 2px; }
+.fv-mini {
+  border: 0; background: transparent; color: var(--text-3); font-size: var(--fs-s); padding: 4px 6px; border-radius: var(--radius-xs); white-space: nowrap;
+}
+.fv-mini:hover { background: var(--hover); color: var(--text-2); }
+.fv-mini-danger:hover { color: var(--warn); }
+
+/* ---------------------------------------------------------------- buttons */
+.fv-btn {
+  height: 32px; padding: 0 12px; border-radius: var(--radius-s); border: 1px solid var(--border); background: var(--card);
+  color: var(--text); white-space: nowrap;
+}
+.fv-btn:hover:not(:disabled) { background: var(--hover); }
+.fv-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.fv-btn-primary { background: var(--primary); border-color: transparent; color: var(--on-primary); }
+.fv-btn-primary:hover:not(:disabled) { background: var(--primary); filter: brightness(0.94); }
+.fv-btn-danger { background: transparent; border-color: var(--warn); color: var(--warn); }
+.fv-btn-danger:hover:not(:disabled) { background: var(--warn-bg); }
+
+/* ---------------------------------------------------------------- dialogs (native <dialog>) */
+.fv-dialog {
+  width: min(420px, calc(100vw - 32px)); padding: 20px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card); color: var(--text); box-shadow: var(--shadow-pop);
+}
+.fv-dialog::backdrop { background: var(--scrim); }
+.fv-form { display: flex; flex-direction: column; gap: 8px; }
+.fv-dialog-title { font-size: var(--fs-xl); font-weight: 650; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.fv-dialog-text { font-size: var(--fs-s); color: var(--text-2); }
+.fv-dialog-text:empty { display: none; }
+.fv-label { font-size: var(--fs-s); color: var(--text-2); margin-top: 4px; }
+.fv-input {
+  height: 36px; padding: 0 10px; border-radius: var(--radius-s); border: 1px solid var(--border-strong); background: var(--inset);
+  color: var(--text); font: inherit; width: 100%;
+}
+.fv-input[aria-invalid="true"] { border-color: var(--warn); }
+.fv-field-note { min-height: 20px; display: flex; flex-direction: column; gap: 2px; }
+.fv-field-error { font-size: var(--fs-s); color: var(--warn); }
+.fv-field-error:empty { display: none; }
+.fv-field-note .fv-code { display: block; }
+.fv-field-note .fv-code:empty { display: none; }
+.fv-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+/* ---------------------------------------------------------------- quiet notice */
+.fv-toast {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 40; max-width: min(520px, calc(100vw - 32px));
+  padding: 8px 14px; border-radius: var(--radius-s); background: var(--card); color: var(--text); border: 1px solid var(--border);
+  box-shadow: var(--shadow-pop); font-size: var(--fs-s); opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease);
+}
+.fv-toast.is-on { opacity: 1; }
+
+/* ---------------------------------------------------------------- phone */
+@media (max-width: 640px) {
+  .fv-trigger { height: 44px; min-width: 44px; max-width: 60vw; }
+  .fv-btn { height: 44px; }
+  .fv-open { min-height: 44px; justify-content: center; }
+  .fv-mini { min-height: 44px; min-width: 44px; }
+  .fv-row { flex-wrap: wrap; }
+  .fv-row-actions { margin-left: auto; }
+  .fv-input { height: 44px; }
+  .fv-kicker { display: none; }
+}

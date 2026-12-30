@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>fleet-dash vendor check</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/uplot/uPlot.min.css">
+  <link rel="stylesheet" href="/vendor/gridstack/gridstack.min.css">
+</head>
+<body>
+  <!-- Only used by the screen check: loads both vendored libraries under the hub's strict policy. -->
+  <div id="plot"></div>
+  <div class="grid-stack" id="gs">
+    <div class="grid-stack-item" gs-x="0" gs-y="0" gs-w="4" gs-h="2"><div class="grid-stack-item-content">A</div></div>
+    <div class="grid-stack-item" gs-x="4" gs-y="0" gs-w="4" gs-h="2"><div class="grid-stack-item-content">B</div></div>
+  </div>
+  <script src="/vendor/gridstack/gridstack-all.js"></script>
+  <script type="module" src="/qa/vendor-csp.js"></script>
+</body>
+</html>

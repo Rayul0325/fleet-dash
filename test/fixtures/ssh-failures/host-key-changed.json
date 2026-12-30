@@ -1,0 +1,13 @@
+{
+  "scenario": "the device answers with another host key than the one known_hosts has (a private sshd on this computer started with a new key, UserKnownHostsFile holding the old one)",
+  "capturedWith": "/usr/bin/ssh (OpenSSH_10.6p1, macOS 27.3), LC_ALL=C, StrictHostKeyChecking=yes BatchMode=yes + UserKnownHostsFile=<private file> GlobalKnownHostsFile=/dev/null",
+  "capturedOn": "2026-12-24",
+  "sanitized": "addresses -> 192.0.2.1, home folders -> /Users/someone, the key fingerprint -> <fingerprint>",
+  "exitStatus": 255,
+  "stdout": "",
+  "stderr": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\r\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\r\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\r\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\r\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\r\nIt is also possible that a host key has just been changed.\r\nThe fingerprint for the ED25519 key sent by the remote host is\n<fingerprint>.\r\nPlease contact your system administrator.\r\nAdd correct host key in /Users/someone/.ssh/known_hosts to get rid of this message.\r\nOffending ED25519 key in /Users/someone/.ssh/known_hosts:1\r\nHost key for 192.0.2.1 has changed and you have requested strict checking.\r\nHost key verification failed.\r\n",
+  "expect": {
+    "status": "auth_failed",
+    "reason": "host_key_changed"
+  }
+}

@@ -1,0 +1,9 @@
+.dryforge
+.claude/handoff
+node_modules
+data
+data-dev
+helper/out
+*.log
+.DS_Store
+design-review-report.md

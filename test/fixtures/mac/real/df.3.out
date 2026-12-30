@@ -1,0 +1,12 @@
+Filesystem     1024-blocks      Used  Available Capacity  Mounted on
+/dev/disk3s1s1  1948199240  13488536 1185648332     2%    /
+/dev/disk3s6    1948199240   7340052 1185648332     1%    /System/Volumes/VM
+/dev/disk3s2    1948199240  11468344 1185648332     1%    /System/Volumes/Preboot
+/dev/disk3s4    1948199240     78972 1185648332     1%    /System/Volumes/Update
+/dev/disk1s2        768000      6164     673048     1%    /System/Volumes/xarts
+/dev/disk1s1        768000      6244     673048     1%    /System/Volumes/iSCPreboot
+/dev/disk1s3        768000     77436     673048    11%    /System/Volumes/Hardware
+/dev/disk3s5    1948199240 727905684 1185648332    39%    /System/Volumes/Data
+/dev/disk4s1        872056    801448      70608    92%    /Volumes/Dryforge Beta 0.0.13
+/dev/disk3s3    1948199240   1976952 1185648332     1%    /Volumes/Recovery
+/dev/disk5s1         48128     22332      25796    47%    /Volumes/Stats

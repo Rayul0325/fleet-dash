@@ -1,0 +1,50 @@
+/* Edit mode: the transparent layer of frames over the screen's hand-made grid (gridstack), the bar in the
+   top-bar slot and the short instruction line. Design tokens only. gridstack's own stylesheet
+   (/vendor/gridstack/gridstack.min.css) must be loaded too; install() adds it. The vendor sheet draws the
+   resize handles with a data: image, which the page policy does not allow: it is switched off here and the
+   handles are drawn with borders instead. */
+
+.fe-layer {
+  position: absolute; left: var(--fe-left, 0); top: var(--fe-top, 0); width: var(--fe-width, 100%); min-height: var(--fe-height, 0);
+  z-index: 5; pointer-events: none;
+}
+.fe-layer[hidden] { display: none; }
+.fe-grid { min-height: var(--fe-height, 0); }
+.fe-layer .grid-stack-item { pointer-events: auto; }
+
+.fe-layer .grid-stack > .grid-stack-item > .grid-stack-item-content.fe-frame {
+  overflow: hidden; cursor: grab; border: 2px dashed var(--primary); border-radius: var(--radius);
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+}
+.fe-frame:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.fe-layer .ui-draggable-dragging > .grid-stack-item-content,
+.fe-layer .ui-resizable-resizing > .grid-stack-item-content { opacity: 1; box-shadow: var(--shadow-pop); cursor: grabbing; }
+.fe-layer .grid-stack-placeholder > .placeholder-content {
+  background: var(--track); border: 2px dashed var(--border-strong); border-radius: var(--radius);
+}
+
+/* resize handles: no image, a corner drawn with borders */
+.fe-layer .grid-stack-item > .ui-resizable-handle { background-image: none; transform: none; }
+.fe-layer .grid-stack-item > .ui-resizable-se { width: 28px; height: 28px; right: 6px; bottom: 6px; cursor: se-resize; }
+.fe-layer .grid-stack-item > .ui-resizable-se::after {
+  content: ""; position: absolute; right: 6px; bottom: 6px; width: 10px; height: 10px;
+  border-right: 3px solid var(--primary); border-bottom: 3px solid var(--primary); border-bottom-right-radius: var(--radius-xs);
+}
+.fe-layer .grid-stack-item > .ui-resizable-e { width: 14px; right: 2px; }
+.fe-layer .grid-stack-item > .ui-resizable-s { height: 14px; bottom: 2px; }
+
+.screen.is-editing .tile { user-select: none; }
+
+/* the bar that replaces the edit button while editing */
+.fe-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fe-state { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-s); color: var(--accent-text); white-space: nowrap; }
+.fe-state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+
+.fe-banner { max-width: 1760px; margin: 0 auto; padding: 0 var(--pad) 8px; }
+.fe-banner-text { font-size: var(--fs-s); color: var(--text-2); background: var(--inset); border-radius: var(--radius-s); padding: 8px 12px; }
+.fe-error { display: none; margin-top: 6px; font-size: var(--fs-s); color: var(--warn); background: var(--warn-bg); border-radius: var(--radius-s); padding: 6px 12px; }
+.fe-error.is-on { display: block; }
+
+.fe-sr, .fe-live {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

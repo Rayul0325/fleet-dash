@@ -1,0 +1,149 @@
+/* Tiles: frame, charts, legend, hover readout, meter, big number, per-core bars, state looks. */
+.tile {
+  display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;
+  background: var(--inset); border-radius: var(--radius-s); padding: 12px 12px 10px;
+}
+.section .tile, .is-hand-made .tile { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.tile-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; flex: none; }
+.tile-title { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: var(--fs-m); font-weight: 600; }
+.tt-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.tile-marks { display: inline-flex; align-items: center; flex: none; }
+.tile-marks:empty { display: none; }
+.tt-dot { display: none; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.tt-dot.is-on { display: inline-block; }
+.tile.is-offline .tt-dot { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+.tile-tools { display: flex; align-items: center; gap: 4px; flex: none; }
+.tile-more {
+  border: 0; background: transparent; color: var(--text-3); font-size: var(--fs-s); padding: 2px 6px; border-radius: var(--radius-xs); height: 24px;
+}
+.tile-more:hover { background: var(--hover); color: var(--text-2); }
+.form-select-wrap { position: relative; display: inline-flex; align-items: center; color: var(--text-3); }
+.form-select-wrap .icon { position: absolute; right: 4px; pointer-events: none; }
+.form-select {
+  appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: var(--text-3); font-size: var(--fs-s);
+  height: 24px; padding: 0 20px 0 6px; border-radius: var(--radius-xs); cursor: pointer;
+}
+.form-select:hover { background: var(--hover); color: var(--text-2); }
+.tile-notice { display: none; font-size: var(--fs-s); color: var(--text-2); padding-top: 2px; }
+.tile-notice.is-on { display: block; }
+.tile-content { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 8px; padding-top: 6px; }
+.tile.is-offline .tile-content { opacity: 0.6; }
+
+/* ---------------------------------------------------------------- value states: words + shape, never colour alone */
+.state-body {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--text-2);
+  border: 1px dashed var(--border-strong); border-radius: var(--radius-s); background: transparent; font-size: var(--fs-m);
+}
+.state-body.is-never { border-style: dotted; }
+.is-unsupported .m-value, .is-unsupported .lg-value { display: none; }
+.is-failed .m-value, .is-failed .lg-value, .is-failed .big-line, .is-failed .ex-value, .is-failed .bo-value { opacity: 0.5; }
+/* a compare row of a device that is not online: its last number is dimmed, the flag says why */
+.is-away .m-label, .is-away .m-track, .is-away .m-value, .is-away .lg-label, .is-away .lg-key, .is-away .lg-value { opacity: 0.6; }
+.is-away .lg-flag, .is-away .m-flag { color: var(--text-2); }
+.lg-flag, .m-flag, .big-flag, .bo-flag { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-xs); color: var(--text-3); white-space: nowrap; }
+.lg-flag:empty, .m-flag:empty, .big-flag:empty, .bo-flag:empty { display: none; }
+.is-failed .lg-flag, .is-failed .m-flag, .is-failed .big-flag, .is-failed .bo-flag { color: var(--warn); font-weight: 600; }
+.icon { flex: none; }
+
+/* ---------------------------------------------------------------- line chart */
+.line-body { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 2px 14px; flex: none; }
+.legend-item { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; max-width: 100%; font-size: var(--fs-s); }
+.lg-key { flex: none; align-self: center; width: 14px; height: 0; border-top: 2px solid var(--c); }
+.lg-key[data-variant="1"] { border-top-style: dashed; }
+.lg-key[data-variant="2"] { border-top-style: dotted; border-top-width: 3px; }
+.lg-label { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.lg-value { font-weight: 600; font-variant-numeric: tabular-nums; }
+.legend-item.is-unsupported .lg-label { color: var(--text-3); }
+.chart-wrap { position: relative; flex: 1; min-height: 80px; }
+.chart-plot { position: absolute; inset: 0; }
+.chart-plot .uplot { width: 100%; }
+.chart-plot .u-hz .u-cursor-x { border-right: 1px solid var(--text-3); }
+.chart-plot .u-over { touch-action: pan-y; }
+.chart-note {
+  position: absolute; inset: 0; display: none; align-items: center; justify-content: center; color: var(--text-3); font-size: var(--fs-s); pointer-events: none;
+}
+.chart-note.is-on { display: flex; }
+.chart-note.is-collecting { align-items: flex-start; padding-top: 28px; }
+.chart-tip {
+  position: absolute; top: 4px; left: var(--tip-x, 8px); z-index: 3; min-width: 140px; max-width: 280px; padding: 6px 8px; font-size: var(--fs-s);
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-s); box-shadow: var(--shadow-pop);
+  pointer-events: none; opacity: 0; transition: opacity var(--dur) var(--ease);
+}
+.chart-tip.is-on { opacity: 1; }
+.tip-time { color: var(--text-3); font-size: var(--fs-xs); margin-bottom: 2px; font-variant-numeric: tabular-nums; }
+.tip-row { display: flex; align-items: baseline; gap: 6px; }
+.tip-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.tip-value { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tip-row.is-gap .tip-value { color: var(--text-3); font-weight: 400; }
+
+/* ---------------------------------------------------------------- meter */
+.meter-body { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; overflow-y: auto; padding-right: 2px; }
+.meter-row { display: grid; grid-template-columns: minmax(40px, 28%) 1fr auto; align-items: center; column-gap: 10px; row-gap: 2px; }
+.m-label { font-size: var(--fs-s); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.m-track { position: relative; height: 8px; border-radius: var(--radius-xs); background: var(--track); overflow: hidden; }
+.m-fill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--v, 0) * 100%); min-width: 2px; border-radius: var(--radius-xs); background: var(--c);
+  transition: width 400ms var(--ease);
+}
+.m-value { min-width: 52px; text-align: right; font-size: var(--fs-m); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.m-sub { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; min-height: 0; }
+.m-sub:empty { display: none; }
+.m-detail { font-size: var(--fs-xs); color: var(--text-3); font-variant-numeric: tabular-nums; margin-left: auto; }
+.m-detail:empty { display: none; }
+.meter-row.is-failed .m-fill {
+  opacity: 0.5;
+  background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--stripe) 3px 5px);
+}
+.meter-row.is-unsupported .m-track { background: transparent; border: 1px dashed var(--border-strong); height: 8px; }
+.meter-row.is-unsupported .m-fill, .meter-row.is-barless .m-fill { display: none; }
+.meter-row.is-unsupported .m-label { color: var(--text-3); }
+.meter-row.is-unsupported .m-flag { color: var(--text-2); }
+.line-body + .meter-body { flex: none; max-height: 96px; }
+
+/* ---------------------------------------------------------------- big number */
+.number-body { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 8px; }
+.big-head { display: flex; flex-direction: column; gap: 0; flex: none; }
+.big-line { display: flex; align-items: baseline; gap: 6px; }
+.big-num { font-size: var(--fs-num); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; min-width: 2ch; }
+.big-unit { font-size: var(--fs-l); color: var(--text-2); }
+.big-label { font-size: var(--fs-s); color: var(--text-2); }
+.spark-wrap { flex: 1; min-height: 28px; }
+.spark { display: block; width: 100%; height: 100%; min-height: 28px; }
+.spark-line { fill: none; stroke: var(--c); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.big-others { display: flex; flex-wrap: wrap; gap: 2px 14px; flex: none; }
+.big-other { display: inline-flex; align-items: baseline; gap: 6px; font-size: var(--fs-s); }
+.bo-label { color: var(--text-2); max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bo-value { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- per-core bars */
+/* auto-fit: the columns are shared out over the whole tile width (auto-fill kept empty columns and pushed the bars to the left);
+   many cores wrap to several rows, and a tile that is too short for them scrolls. */
+.cores-body {
+  flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(16px, 1fr)); grid-auto-rows: minmax(40px, 1fr); gap: 8px 6px;
+}
+.core { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 0; }
+.core-bar { position: relative; flex: 1; width: 100%; max-width: 48px; border-radius: var(--radius-xs); background: var(--track); overflow: hidden; }
+.core-fill { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--v, 0) * 100%); min-height: 2px; background: var(--c); transition: height 300ms var(--ease); }
+.core-idx { font-size: var(--fs-xs); color: var(--text-3); font-variant-numeric: tabular-nums; line-height: 1; }
+.core.is-failed .core-fill { opacity: 0.5; background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--stripe) 3px 5px); }
+.core.is-unsupported .core-bar { background: transparent; border: 1px dashed var(--border-strong); }
+.core.is-unsupported .core-fill, .core.is-barless .core-fill { display: none; }
+
+/* ---------------------------------------------------------------- extras, footer */
+.extras { display: flex; flex-wrap: wrap; gap: 2px 16px; flex: none; font-size: var(--fs-s); }
+.extras.is-empty { display: none; }
+.extra { display: inline-flex; gap: 6px; align-items: baseline; min-width: 0; }
+.ex-label { color: var(--text-3); white-space: nowrap; }
+.ex-value { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.extra.is-failed .ex-value { color: var(--warn); }
+.tile-footer { flex: none; }
+.tile-note { font-size: var(--fs-s); color: var(--text-3); }
+.procs-host { flex: 1; min-height: 0; overflow: auto; }
+
+@media (max-width: 640px) {
+  .tile { padding: 10px 10px 8px; }
+  .form-select, .tile-more { height: 44px; min-width: 44px; }
+  .form-select { padding-right: 24px; font-size: var(--fs-m); }
+  .tile-head { min-height: 44px; }
+}

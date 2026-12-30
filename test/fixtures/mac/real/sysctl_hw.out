@@ -1,0 +1,4 @@
+hw.model: Mac17,11
+machdep.cpu.brand_string: Apple M5 Max
+hw.ncpu: 18
+hw.memsize: 38654705664
